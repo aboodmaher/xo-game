@@ -45,3 +45,44 @@ h1 {
 	color: var(--muted);
 	font-weight: 600;
 }
+
+.scoreboard {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+}
+
+.score-card {
+	background: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 0.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+}
+
+	.score-card span {
+		font-size: 0.75rem;
+		color: var(--muted);
+	}
+
+.board {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 0.6rem;
+	margin-bottom: 1rem;
+}
+
+.cell {
+	aspect-ratio: 1 / 1;
+	font-size: 2.4rem;
+	font-weight: 700;
+	color: var(--text);
+	background: var(--bg);
+	border: 2px solid var(--border);
+	border-radius: 12px;
+	cursor: pointer;
+	transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
