@@ -38,3 +38,12 @@ function renderScores() {
     scoreOEl.textContent = scores.O;
     scoreDrawsEl.textContent = scores.draws;
 }
+
+function handleCellClick(e) {
+    const cell = e.currentTarget;
+    const idx = Number(cell.dataset.index);
+    if (gameOver || board[idx]) return;
+
+    board[idx] = currentPlayer;
+    cell.textContent = currentPlayer;
+    cell.disabled = true;
