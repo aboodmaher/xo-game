@@ -32,3 +32,9 @@ function checkWinner() {
     }
     return null;
 }
+
+function renderScores() {
+    scoreXEl.textContent = scores.X;
+    scoreOEl.textContent = scores.O;
+    scoreDrawsEl.textContent = scores.draws;
+}
