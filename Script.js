@@ -32,3 +32,39 @@ function checkWinner() {
     }
     return null;
 }
+
+function renderScores() {
+    scoreXEl.textContent = scores.X;
+    scoreOEl.textContent = scores.O;
+    scoreDrawsEl.textContent = scores.draws;
+}
+
+function handleCellClick(e) {
+    const cell = e.currentTarget;
+    const idx = Number(cell.dataset.index);
+    if (gameOver || board[idx]) return;
+
+    board[idx] = currentPlayer;
+    cell.textContent = currentPlayer;
+    cell.disabled = true;
+
+
+    const result = checkWinner();
+    if (result) {
+        gameOver = true;
+        if (result.winner === "draw") {
+            scores.draws += 1;
+            statusEl.textContent = "It's a draw!";
+        } else {
+            scores[result.winner] += 1;
+            result.line.forEach((i) => cells[i].classList.add("win"));
+            statusEl.textContent = `Player ${result.winner} wins!`;
+        }
+        cells.forEach((c) => (c.disabled = true));
+        renderScores();
+        return;
+    }
+
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+    statusEl.textContent = `Player ${currentPlayer}'s turn`;
+}
