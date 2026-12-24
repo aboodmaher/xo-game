@@ -80,3 +80,11 @@ function restartRound() {
     });
     statusEl.textContent = "Player X's turn";
 }
+
+function resetScores() {
+    scores.X = 0;
+    scores.O = 0;
+    scores.draws = 0;
+    renderScores();
+    restartRound();
+}
