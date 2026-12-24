@@ -25,3 +25,10 @@ function checkWinner() {
         if (board[a] && board[a] === board[b] && board[a] === board[c]) {
             return { winner: board[a], line };
         }
+
+    }
+    if (board.every(Boolean)) {
+        return { winner: "draw", line: [] };
+    }
+    return null;
+}
