@@ -88,3 +88,8 @@ function resetScores() {
     renderScores();
     restartRound();
 }
+
+cells.forEach((cell) => cell.addEventListener("click", handleCellClick));
+restartBtn.addEventListener("click", restartRound);
+resetScoreBtn.addEventListener("click", resetScores);
+renderScores();
