@@ -13,3 +13,15 @@ const scoreOEl = document.getElementById("score-o");
 const scoreDrawsEl = document.getElementById("score-draws");
 const restartBtn = document.getElementById("restart-btn");
 const resetScoreBtn = document.getElementById("reset-score-btn");
+
+let board = Array(9).fill(null);
+let currentPlayer = "X";
+let gameOver = false;
+const scores = { X: 0, O: 0, draws: 0 };
+
+function checkWinner() {
+    for (const line of WIN_LINES) {
+        const [a, b, c] = line;
+        if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+            return { winner: board[a], line };
+        }
